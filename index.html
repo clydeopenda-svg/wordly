@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wordly Dictionary</title>
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- JS -->
+    <script src="index.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- TITLE -->
+        <h1>Wordly 📖</h1>
+
+        <!-- SUBTITLE -->
+        <p class="subtitle">Search meanings, pronunciation & examples</p>
+
+        <!-- SEARCH FORM -->
+        <form id="search-form">
+
+            <div class="input-box">
+                <input type="text" id="word-input" placeholder="Type a word..." autocomplete="off">
+
+                <!-- AUTOCOMPLETE DROPDOWN -->
+                <div id="suggestions"></div>
+            </div>
+
+            <button type="submit">Search</button>
+
+        </form>
+
+        <!-- RESULT DISPLAY -->
+        <div id="result"></div>
+
+        <!-- OPTIONAL: FAVORITES (if you still want it) -->
+        <div id="favorites"></div>
+
+    </div>
+
+</body>
+
+</html>

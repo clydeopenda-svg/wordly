@@ -5,48 +5,37 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Wordly Dictionary</title>
+    <meta name="description" content="Look up any English word: meanings, pronunciation, examples and synonyms.">
 
-    <!-- Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-
-    <!-- CSS -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-
-    <!-- JS -->
     <script src="index.js" defer></script>
 </head>
 
 <body>
 
-    <div class="app">
+    <main class="app">
 
-        <!-- TITLE -->
-        <h1>Wordly 📖</h1>
+        <h1>Wordly <span aria-hidden="true">📖</span></h1>
+        <p class="subtitle">Search meanings, pronunciation &amp; examples</p>
 
-        <!-- SUBTITLE -->
-        <p class="subtitle">Search meanings, pronunciation & examples</p>
-
-        <!-- SEARCH FORM -->
-        <form id="search-form">
-
-            <div class="input-box">
-                <input type="text" id="word-input" placeholder="Type a word..." autocomplete="off">
-
-                <!-- AUTOCOMPLETE DROPDOWN -->
-                <div id="suggestions"></div>
-            </div>
-
+        <form id="search-form" role="search">
+            <label class="visually-hidden" for="word-input">Word to look up</label>
+            <input type="search" id="word-input" list="suggestions" placeholder="Type a word..." autocomplete="off"
+                autocapitalize="none" spellcheck="false" maxlength="60">
+            <datalist id="suggestions"></datalist>
             <button type="submit">Search</button>
-
         </form>
 
-        <!-- RESULT DISPLAY -->
-        <div id="result"></div>
+        <div id="result" aria-live="polite"></div>
 
-        <!-- OPTIONAL: FAVORITES (if you still want it) -->
-        <div id="favorites"></div>
+        <section id="saved" hidden>
+            <h2>Saved words</h2>
+            <ul id="saved-list"></ul>
+        </section>
 
-    </div>
+    </main>
 
 </body>
 

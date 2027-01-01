@@ -1,27 +1,40 @@
 # Wordly
 
-A single-page English dictionary built with plain HTML, CSS and JavaScript.
+An English dictionary that runs in your browser. Type a word to see what it
+means, hear how it is said, and find similar words.
 
-## Features
+![Looking up the word "run" in Wordly](docs/run.webp)
 
-- Every meaning of a word, grouped by part of speech, with examples
-- Pronunciation: a recording when the dictionary has one, otherwise the browser's own voice
-- Suggestions while you type
-- Similar words you can click to look up
-- Saved words, kept in your browser
-- A link for each word, such as `index.html#word=river`
+## What you can do
 
-## Run it
+- See every meaning of a word, grouped into nouns, verbs and so on, with examples
+- Hear the word. If the dictionary has no recording, your browser reads it aloud
+- Get suggestions while you type
+- Click a similar word to look it up
+- Save words, which stay in your browser
+- Share a link to a word, by adding `#word=river` to the page address
 
-There is nothing to install. Open `index.html` in a browser, or serve the folder:
+## Run it on your computer
+
+There is nothing to install. Download the code and open `index.html` in a browser.
+You need to be online, because the definitions come from the internet.
+
+If you prefer to use a local server:
 
 ```bash
+git clone https://github.com/clydeopenda-svg/wordly.git
+cd wordly
 python3 -m http.server 8000
 ```
 
-Then go to <http://localhost:8000>.
+Then open <http://localhost:8000>.
 
-## Data
+## Built with
+
+Plain HTML, CSS and JavaScript, with no frameworks. `index.html` is the page,
+`style.css` is the look, and `index.js` does the work.
+
+The words come from two free services:
 
 - Definitions: [Free Dictionary API](https://dictionaryapi.dev/)
 - Suggestions: [Datamuse API](https://www.datamuse.com/api/)

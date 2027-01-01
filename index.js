@@ -1,6 +1,7 @@
 const DICTIONARY_URL = "https://api.dictionaryapi.dev/api/v2/entries/en/";
 const SUGGESTIONS_URL = "https://api.datamuse.com/sug?max=6&s=";
 const SAVED_KEY = "wordly:saved";
+const PAGE_TITLE = document.title;
 
 const form = document.getElementById("search-form");
 const input = document.getElementById("word-input");
@@ -88,7 +89,16 @@ window.addEventListener("hashchange", searchFromLink);
 // the Back button works.
 function searchFromLink() {
   const word = new URLSearchParams(location.hash.slice(1)).get("word");
-  if (word) lookUp(word);
+  if (word) {
+    lookUp(word);
+    return;
+  }
+
+  // Back to the start page: clear the last word, and ignore a late reply.
+  latestSearch++;
+  input.value = "";
+  result.replaceChildren();
+  document.title = PAGE_TITLE;
 }
 
 function search(text) {
@@ -107,6 +117,7 @@ function search(text) {
 async function lookUp(word) {
   const thisSearch = ++latestSearch;
   input.value = word;
+  document.title = `${word} - ${PAGE_TITLE}`;
   showMessage("Searching...");
 
   try {
